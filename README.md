@@ -4,6 +4,15 @@
 
 ---
 
+## 快速入口
+
+| 入口 | 说明 |
+|---|---|
+| [工程师简历 PDF](https://dizhenliang.github.io/assets/resume-engineer.pdf) | AI 工程师 / 多智能体运行时 / AI Infra / 评测 |
+| [AI 产品经理简历 PDF](https://dizhenliang.github.io/assets/resume-pm.pdf) | AI 产品经理 / Agent 产品 / 评测 |
+| [Apex-Agent 介绍片（79.8s）](https://dizhenliang.github.io/assets/apex-agent-promo.mp4) | 1920×1080 / 30fps，全代码自绘产品界面，带 BGM/SFX |
+| [在线体验 apexagent.cc.cd](https://apexagent.cc.cd) | 需登录；控制台当前为空态，国内需代理访问。产品形态以介绍片为准 |
+
 ## 我做什么
 
 我构建**长任务 Agent 运行时**：把一次需求拆成可执行的工作流，交给多个 Agent 协作完成，并把每一步落成**可查询、可回放**的记录。当执行到第 87 步失败时，你能知道是谁、在哪一步、为什么失败，而不是从头再跑一遍。
@@ -12,7 +21,8 @@
 
 ## 代表作 · Apex-Agent
 
-> 私有项目。以下为可公开的架构与工程事实；欢迎邮件交流或索取演示。
+> 私有项目，仓库不公开。以下为可公开的架构与工程事实；欢迎邮件交流或索取演示。
+> 产品形态见上方 [介绍片](https://dizhenliang.github.io/assets/apex-agent-promo.mp4)，体验入口见 [apexagent.cc.cd](https://apexagent.cc.cd)（当前空态）。
 
 **单权威架构**：执行权威只有一个（Temporal Workflow），其余全部是派生视图。架构上不给双写留口子，而不是靠约定。
 
@@ -72,18 +82,30 @@
 
 ## 技术栈
 
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
+![Temporal](https://img.shields.io/badge/Temporal-6B4EFF?style=flat-square&logo=temporal&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-0078D4?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+
 `TypeScript` · `Next.js` · `Temporal` · `PostgreSQL` · `Kafka` · `Milvus` · `Redis` · `Docker` · `Kubernetes` · `MCP`
 
 ## 联系
 
+- 简历与作品：[工程师简历](https://dizhenliang.github.io/assets/resume-engineer.pdf) · [产品经理简历](https://dizhenliang.github.io/assets/resume-pm.pdf) · [介绍片](https://dizhenliang.github.io/assets/apex-agent-promo.mp4)
 - 在线主页：[dizhenliang.github.io](https://dizhenliang.github.io/) —— 五页展开：[生产设施](https://dizhenliang.github.io/production.html) · [部署](https://dizhenliang.github.io/deploy.html) · [优化](https://dizhenliang.github.io/optimize.html) · [评测与场景选型](https://dizhenliang.github.io/eval.html) · [实操心得](https://dizhenliang.github.io/lessons.html)
+- 在线体验：[apexagent.cc.cd](https://apexagent.cc.cd)（国内需代理；需登录、当前空态）
 - GitHub：[@DizhenLiang](https://github.com/DizhenLiang)
 - 邮箱：[liangdizhen@qq.com](mailto:liangdizhen@qq.com)
 
 <!--
   发布说明（不属于渲染内容）：
   1. 本目录 github-profile/ 即 GitHub Profile 仓库结构（README.md + assets/readme/hero.svg）。
-  2. 新建同名仓库 DizhenLiang/DizhenLiang 并推送本目录内容即可生效。
-  3. Apex-Agent / apex-agent-cloud 当前为私有仓库；若日后转为公开，
+  2. 简历 PDF 与介绍片托管在公开仓库 DizhenLiang/DizhenLiang.github.io 的 assets/ 下，
+     公开链接为 dizhenliang.github.io/assets/{resume-engineer.pdf,resume-pm.pdf,apex-agent-promo.mp4}。
+  3. Apex-Agent / apex-agent-cloud 当前为私有仓库，保持私有；若日后转为公开，
      可在「代表作 · Apex-Agent」标题下补上仓库与部署链接。
 -->
