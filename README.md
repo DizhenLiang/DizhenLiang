@@ -6,12 +6,11 @@
 
 ## 快速入口
 
-| 入口 | 说明 |
-|---|---|
-| [工程师简历 PDF](https://dizhenliang.github.io/assets/resume-engineer.pdf) | AI 工程师 / 多智能体运行时 / AI Infra / 评测 |
-| [AI 产品经理简历 PDF](https://dizhenliang.github.io/assets/resume-pm.pdf) | AI 产品经理 / Agent 产品 / 评测 |
-| [Apex-Agent 介绍片（79.8s）](https://dizhenliang.github.io/assets/apex-agent-promo.mp4) | 1920×1080 / 30fps，全代码自绘产品界面，带 BGM/SFX |
-| [在线体验 apexagent.cc.cd](https://apexagent.cc.cd) | 需登录；控制台当前为空态，国内需代理访问。产品形态以介绍片为准 |
+想看我做过什么，从这四处开始：
+
+- **简历** — [AI 工程师](https://dizhenliang.github.io/assets/resume-engineer.pdf)（多智能体运行时 / AI Infra / 评测）· [AI 产品经理](https://dizhenliang.github.io/assets/resume-pm.pdf)（Agent 产品 / 评测）
+- **介绍片** — [Apex-Agent 79.8s](https://dizhenliang.github.io/assets/apex-agent-promo.mp4)：1920×1080 / 30fps，全代码自绘产品界面，带 BGM/SFX
+- **现场体验** — [apexagent.cc.cd](https://apexagent.cc.cd)：需登录、国内需代理；控制台当前为空态，产品形态以介绍片为准
 
 ## 我做什么
 
