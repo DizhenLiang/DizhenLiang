@@ -1,71 +1,99 @@
-<div align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="梁迪臻 — AI 工程师 × AI 产品经理：把长任务 Agent 做成可验证的系统与可交付的产品">
-</div>
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="梁迪臻：AI 工程师 × AI 产品经理，把「做完了」变成可验证的交付；右侧为 Apex Agent 执行权威示意">
+</p>
 
 ---
 
 ## 你好，我是梁迪臻
 
-Monash University 计算机科学学士，现居国内。**求职意向：AI 工程师 / AI 产品经理**——两个身份我做的是同一件事的两个面：让长任务 Agent 的「做完了」变成可查询、可回放、可判断的事实。
+Monash University 计算机科学学士，现居国内。**求职意向：AI 工程师 / AI 产品经理**。
 
-工程上，我关心执行权威、崩溃后的确定性重放、并发写入的唯一口径；产品上，我关心用户能不能看见进度、在关键处插入判断、拿到能验收的交付。中间那条线是评测：没有可复算判据，两边的结论都站不住。
+我做的事可以压缩成一句话：**让长任务 Agent 的「做完了」变成可查询、可回放、可判断的事实。** 工程上我关心执行权威、确定性重放与并发写入口径；产品上我关心进度可见、人工可介入、交付可验收。中间的评测层是两边的共同判据。
 
-## 快速入口
+---
+
+## 先看证据
+
+<p align="center">
+  <img src="./assets/readme/showcase.png" width="100%" alt="Apex Agent 产品界面证据墙：全局控制台、路由边界、实时画布与人工决策四幅真实截帧">
+</p>
+
+<p align="center">
+  <a href="https://dizhenliang.github.io/assets/apex-agent-promo.mp4">
+    <img src="./assets/readme/film-poster.png" width="100%" alt="点击观看 Apex Agent 产品介绍片：79.8 秒，全代码自绘产品界面">
+  </a>
+</p>
+
+四幅画面均来自我制作的产品介绍片，界面、流程与动效都是代码自绘。**仓库保持私有**；公开的是架构事实、产品形态与体验入口。
 
 - **简历** — [AI 工程师](https://dizhenliang.github.io/assets/resume-engineer.pdf) · [AI 产品经理](https://dizhenliang.github.io/assets/resume-pm.pdf)
-- **介绍片** — [Apex-Agent 79.8s](https://dizhenliang.github.io/assets/apex-agent-promo.mp4)：1920×1080 / 30fps，全代码自绘产品界面，带 BGM/SFX
 - **在线主页** — [dizhenliang.github.io](https://dizhenliang.github.io/)：生产设施 / 部署 / 优化 / 评测 / 心得五个展开页
 - **现场体验** — [apexagent.cc.cd](https://apexagent.cc.cd)：需登录、国内需代理；控制台当前为空态，产品形态以介绍片为准
 
-## 我做过什么
+---
 
-### Apex-Agent · 长任务 Agent 运行时与评测体系（2026.03–至今，私有项目）
+## Apex Agent：把执行链拆成不同权威
 
-从零搭的一套「会说话的黑匣子」：执行权威只有一个（Temporal Workflow），其余都是派生视图；PostgreSQL 只做可从 History 重建的读模型；看板、轨迹、Live Canvas 都从同一个权威投影出来。
+2026.03 – 至今 · 作者 · 私有项目。
 
-- **工程侧**：Activity 单写入口 + 三层卡口把写权限钉死在一个文件；fail-closed 而非 fail-open；判活只认取活线程心跳，端口在听不算活着。
-- **产品侧**：需求进看板、进度浮灵动岛、成品落画布；人与 agent 的边界做成显式授权面，而不是提示词里的一句「请注意」。
-- **评测侧**：跑前锁口径、跑后逐格复算；落盘审计与交付判分共用路径解析，宣称交付而零落盘直接 0 分。
+这套系统不给「会说话的黑匣子」更多话术，而是把状态权威、写入权限与判分权钉在互不依赖的层上。路由只判定；Temporal 工作流是唯一执行权威；模型调用与 I/O 走独立副作用队列；PostgreSQL 保存可由 History 重建的投影。
 
-数字与口径（工作区 HEAD 用 `git` 复算，2026-11-02）：**1,211** 次提交 · **258,283** 行自研代码 · **61** 个 API 路由 · **162** 个测试文件 · **76** 条守卫。**仓库保持私有**，欢迎邮件交流或索取演示；产品形态见上方介绍片。
+<p align="center">
+  <img src="./assets/readme/flow.svg" width="100%" alt="Apex Agent 执行链：命令与事件进入，路由进程只判定，Temporal 工作流为唯一执行权威，Activities 承担副作用，PostgreSQL 保存可重建投影">
+</p>
 
-### 蔡司光学 · 端到端质量数据分析平台（2025.07–至今）
+**工程侧**：执行内核零 IO、零时钟，只决定下一步；崩溃后按 History 确定性重放。业务行写口收敛在一处，静态扫描、导入边界、运行时 fail-closed 与在场校验依次把关。判活只认取活线程在 120 秒窗口内刷新——端口在听不算活着。
 
-数据分析工程师。把 Cpk / Ppk 算法与数据血缘收敛为单一事实来源、统一各部门别名口径，用 JSONB + GIN 宽表零停机入库、异步增量切片只算新增——看板刷新与人工审查从 10–20 分钟降到秒级，覆盖百万级测量记录。
+**产品侧**：需求进看板、进度浮灵动岛、成品落画布；状态回答「在哪一步」，回执回答「凭什么算完成」。人工决策暂停的是执行而不是状态，批准与驳回写回同一条执行记录。产物先落隔离区，验证通过才进项目目录。
 
-这段经历给了我一个直到现在还在用的习惯：**先定计数法，再写结论**。
+**评测侧**：验收门只出示落盘、执行、验证、提交四段证据；宣称交付而零落盘直接记 0 分。判分口径跑前锁定，跑后逐格复算；判分权外置，不让执行者给自己打分。
 
-## 我怎么工作
+### 证据账本
 
-- **断言要能变红** —— 一条永远不会失败的断言不是测试，是装饰。守卫写完必做「红证」：在源码副本上做 8 种改坏，逐条观察到变红才算过。
-- **结构强制 > 提示词祈祷** —— 写路径收敛在单文件，静态检查可证伪、零运行时成本；「请诚实」不构成契约。
-- **注释只当线索，不当证据** —— 判断「真的在跑」只认调用方计数；`src/` 零调用、触发点为零，注释里写着「每 30s 在跑」也不算接线。
-- **数字先定计数法，再写进任何文档** —— 同一范围单遍求和 258,283 行，`xargs wc -l | tail -1` 只剩 71,506；台账 206 行 ≠ 206 个结论，去重后只有 81 格。
-- **诚实面对统计效力** —— 每个范式只有 6–7 对配对样本，这些是方向性信号，不是可推广结论；没有样本量支撑的结论宁可不报。
+| 项目 | 读数与口径 | 边界 |
+| --- | --- | --- |
+| 工作区规模 | 1,211 commits · 258,283 LOC · 61 API routes · 162 test files · 76 guards | 工作区 HEAD 复算，2026-11-02 |
+| 协议方言救援 | 首跑 29 个执行单元中 26 个零产出；43 条守卫后归零 | 守卫先做红证，八种改坏逐条观察变红 |
+| 人工判分尺 | 5 对配对，**+0.214** | 方向性正信号，不是可推广结论 |
+| 机器判分尺 | 6 对配对，**−0.167**，其中 4 对两臂同判 0 | 二值否决门；与人工尺分开报，不合池 |
+| 工作区复制 | overlay 28ms，对比 git worktree 64,864ms；产物逐字节等价 | 最新口径，旧数字已作废 |
+| 判据跑前锁定 | α=0.05 / 功效 0.8 / 效应 d≥0.5 / 目标 60 对；73 格 × 35 对配对 | 38 对未获晋升，失败样本留库 |
 
-更长的工程取证与产品取舍写在[在线主页](https://dizhenliang.github.io/)的五个展开页里。
+> 边界：路由臂预估省 43%（454 对 799 turns / 30 runs）是先验推算而非实测。VM 范式 delta≈0 却最贵（5.68M prompt tokens）；机制在跑不等于效果跑赢。16/76 格的复审超过 60 turns 是治理样本，20 turns 评审硬帽仍是建议值。
 
-## 技术栈
+---
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![Temporal](https://img.shields.io/badge/Temporal-6B4EFF?style=flat-square&logo=temporal&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-0078D4?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+## 三条不变量
+
+1. **自述不算证据。** 一句「做完了」不是验收；落盘、执行、验证、提交四段证据才算。
+2. **两把尺分开报。** 人工尺与机器尺测的不是同一个东西，跨尺合池会把判分器差异算成效应。
+3. **先定计数法，再写结论。** 同一范围单遍求和与分段求和能差出数倍；每个数字都要带口径与日期。
+
+这套判断也解释了我的技术栈选择：TypeScript · Next.js · Temporal · PostgreSQL · Kafka · Redis · Docker · MCP。
+
+---
+
+## 同一判断，两种身份
+
+**AI 工程师** — 把执行做成可重放的事实。确定性工作流是唯一执行权威，确定性 ID 作幂等键；业务行写口收敛在一处；决策队列与副作用队列分流。
+
+**AI 产品经理** — 把信任做成可使用的结构。状态和回执分开放；批准与驳回写回同一执行记录；产物先验后交；agent 在用户机器执行、产物留在用户目录这条代价明示给用户。
+
+**蔡司光学 · 端到端质量数据分析平台（2025.07 – 至今）** — 数据分析工程师。把 Cpk / Ppk 算法与数据血缘收敛为单一事实来源，统一各部门别名口径；JSONB + GIN 宽表支持新指标零停机入库，异步增量切片只算新增；看板刷新与人工审查从 10–20 分钟降到秒级，覆盖百万级测量记录，落在 ISO 13485 质量体系内。这段经历给了我一条一直用到现在的习惯：**先定「谁的话算数」，再谈算法和性能。**
+
+---
 
 ## 联系
 
 - **求职意向**：AI 工程师 / AI 产品经理
-- 邮箱：[liangdizhen@qq.com](mailto:liangdizhen@qq.com)
-- GitHub：[@DizhenLiang](https://github.com/DizhenLiang)
-- 简历与介绍片见上方[快速入口](#快速入口)
+- **邮箱**：[liangdizhen@qq.com](mailto:liangdizhen@qq.com)
+- **GitHub**：[@DizhenLiang](https://github.com/DizhenLiang)
+- **简历与介绍片**：见上方快速入口
 
 <!--
   发布说明（不属于渲染内容）：
-  1. 本仓库为 GitHub Profile（README.md + assets/readme/hero.svg），是个人主页，不是 Apex-Agent 项目仓库。
+  1. 本仓库为 GitHub Profile（README.md + assets/readme/*），是个人主页，不是 Apex-Agent 项目仓库。
   2. 简历 PDF 与介绍片托管在 DizhenLiang/DizhenLiang.github.io 的 assets/ 下。
-  3. Apex-Agent / apex-agent-cloud 保持私有；公开的是架构事实、介绍片与体验入口，不含仓库代码。
+  3. Apex-Agent 保持私有；公开的是架构事实、产品画面与体验入口，不含仓库代码。
+  4. README 图像均为项目自绘产品介绍片截帧或确定性 SVG，无外部素材。
 -->

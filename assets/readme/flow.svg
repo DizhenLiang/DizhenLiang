@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Apex Agent 执行链：路由只判定，工作流是唯一执行权威</title>
+  <desc id="flow-desc">五阶段执行链：命令与事件进入；路由工作进程只做判定；Temporal 工作流是唯一执行权威；Activities 承担副作用队列；PostgreSQL 保存可重建投影。</desc>
+
+  <defs>
+    <linearGradient id="flowbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06101F"/>
+      <stop offset="1" stop-color="#0B1A34"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#28456E" opacity="0.7"/>
+    </pattern>
+    <clipPath id="clip">
+      <rect width="1200" height="340" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="340" fill="url(#flowbg)"/>
+    <rect width="1200" height="340" fill="url(#dots)" opacity="0.35"/>
+
+    <text x="56" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="3" fill="#7DD3FC">EXECUTION CHAIN / 2026</text>
+
+    <g transform="translate(62 86)">
+      <!-- 01 -->
+      <rect x="0" y="0" width="196" height="148" rx="14" fill="#0D1B33" stroke="#28456E"/>
+      <text x="16" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#F0F5FF">01 命令与事件</text>
+      <text x="16" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#9FB3D2">缓冲、排序、幂等键</text>
+      <text x="16" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6F8AB2">ENTRY</text>
+
+      <path d="M196 74H216" stroke="#3B82F6" stroke-width="3"/>
+      <path d="M210 66L220 74L210 82" fill="none" stroke="#60A5FA" stroke-width="3"/>
+
+      <!-- 02 -->
+      <rect x="220" y="0" width="196" height="148" rx="14" fill="#0D1B33" stroke="#28456E"/>
+      <text x="236" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#F0F5FF">02 路由进程</text>
+      <text x="236" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#9FB3D2">只判定，不执行</text>
+      <text x="236" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6F8AB2">DECIDE ONLY</text>
+
+      <path d="M416 74H436" stroke="#3B82F6" stroke-width="3"/>
+      <path d="M430 66L440 74L430 82" fill="none" stroke="#60A5FA" stroke-width="3"/>
+
+      <!-- 03 -->
+      <rect x="440" y="0" width="196" height="148" rx="14" fill="#122A55" stroke="#60A5FA" stroke-width="2"/>
+      <text x="456" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">03 Temporal</text>
+      <text x="456" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">工作流</text>
+      <text x="456" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" fill="#BBD8FF">零 IO · 可重放</text>
+      <text x="456" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#93C5FD">AUTHORITY</text>
+
+      <path d="M636 74H656" stroke="#3B82F6" stroke-width="3"/>
+      <path d="M650 66L660 74L650 82" fill="none" stroke="#60A5FA" stroke-width="3"/>
+
+      <!-- 04 -->
+      <rect x="660" y="0" width="196" height="148" rx="14" fill="#0D1B33" stroke="#28456E"/>
+      <text x="676" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#F0F5FF">04 Activities</text>
+      <text x="676" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#9FB3D2">模型调用与 I/O</text>
+      <text x="676" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6F8AB2">SIDE EFFECTS</text>
+
+      <path d="M856 74H876" stroke="#3B82F6" stroke-width="3"/>
+      <path d="M870 66L880 74L870 82" fill="none" stroke="#60A5FA" stroke-width="3"/>
+
+      <!-- 05 -->
+      <rect x="880" y="0" width="196" height="148" rx="14" fill="#0D1B33" stroke="#28456E"/>
+      <text x="896" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#F0F5FF">05 PostgreSQL</text>
+      <text x="896" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#9FB3D2">可重建投影</text>
+      <text x="896" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6F8AB2">STATE</text>
+    </g>
+
+    <text x="56" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#9FB3D2">判活只认取活线程；有序结果走 outbox 重试；观测副本失败不改业务结果。</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="338" rx="21" fill="none" stroke="#29436D" stroke-width="2"/>
+</svg>
